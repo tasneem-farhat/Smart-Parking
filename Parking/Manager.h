@@ -25,15 +25,53 @@ public:
 	}
 
 	bool SpotsAvailability(string type) {
-		bool av = false;
-
+		
 		for (int i = 0; i < spots.size(); i++) {
 			if (spots[i].GetType() == type && spots[i].IsAvailability()) {
-				av = true;
-				return av;
+				return true;
 			}
 		}
-		return av;
+		return false;
+	}
+
+	void BookingProcess(string type, Vehicle*v) {
+		if (!SpotsAvailability(type)) {
+			AddToWaitingList(v, type);
+		}
+
+		else {
+			cout << "###Available Spots###" << endl;
+
+			for (int i = 0; i < spots.size(); i++) {
+				if (spots[i].IsAvailability() && spots[i].GetType() == type) {
+					cout << "-> ID:" << spots[i].GetId() << endl;
+				}
+			}
+
+			cout << "----------------------------" << endl;
+			cout << "Select Your Favorite Spot ID: ";
+			int c; cin >> c;
+
+			bool s = false;
+			for (int i = 0; i < spots.size(); i++) {
+				if (spots[i].IsAvailability() && spots[i].GetId() == c && spots[i].GetType() == type) {
+
+
+					spots[i].Occupy(v);
+
+					existing.push_back(v);
+					s = true;
+					break;
+				}
+			}
+			if (s)
+				cout << "You Book The Spot Successfully" << endl;
+			else {
+				cout << "In Valid ID" << endl;
+				delete v;
+			}
+
+		}
 	}
 	void BookSpot(){
 		cout << "1)Car" << endl;
@@ -52,43 +90,8 @@ public:
 
 			v = new Car(pn, et);
 
-			if (!SpotsAvailability("Car")) {
-				AddToWaitingList(v,"Car");
-			}
+			BookingProcess("Car", v);
 
-			else {
-				cout << "###Available Spots###" << endl;
-
-				for (int i = 0; i < spots.size(); i++) {
-					if (spots[i].IsAvailability() && spots[i].GetType() == "Car") {
-						cout << "-> ID:" << spots[i].GetId() << endl;
-					}
-				}
-
-				cout << "----------------------------" << endl;
-				cout << "Select Your Favorite Spot ID: ";
-				int c; cin >> c;
-
-				bool s = false;
-				for (int i = 0; i < spots.size(); i++) {
-					if (spots[i].IsAvailability() && spots[i].GetId() == c && spots[i].GetType() == "Car") {
-
-
-						spots[i].Occupy(v);
-
-						existing.push_back(v);
-						s = true;
-						break;
-					}
-				}
-				if (s)
-					cout << "You Book The Spot Successfully" << endl;
-				else { 
-					cout << "In Valid ID" << endl; 
-					delete v;
-				}
-
-			}
 		}
 
 
@@ -102,43 +105,7 @@ public:
 
 			v = new Motorcycle(pn, et); ///don't forget delete
 
-			if (!SpotsAvailability("Moto")) {
-				AddToWaitingList(v,"Moto");
-			}
-
-			else {
-
-				cout << "##Available Spots##" << endl;
-				for (int i = 0; i < spots.size(); i++) {
-					if (spots[i].IsAvailability() && spots[i].GetType() == "Moto") {
-						cout << "-> ID:" << spots[i].GetId() << endl;
-					}
-				}
-				cout << "----------------------------" << endl;
-				cout << "Select Your Favorite Spot ID: ";
-				int c; cin >> c;
-
-
-				bool s = false;
-				for (int i = 0; i < spots.size(); i++) {
-					if (spots[i].IsAvailability() && spots[i].GetId() == c && spots[i].GetType() == "Moto") {
-
-						spots[i].Occupy(v);
-						existing.push_back(v);
-						s = true;
-						break;
-					}
-				}
-				if (s)
-					cout << "You Book The Spot Successfully" << endl;
-				
-				else { 
-					cout << "In Valid ID" << endl;
-					delete v;
-				}
-				
-			}
-
+			BookingProcess("Moto", v);
 		}
 	}
 
@@ -217,7 +184,7 @@ public:
 			}
 		}
 		cout << "Not Found\n";
-	
+
 	}
 
 	~Manager() {       
