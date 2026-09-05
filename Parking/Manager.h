@@ -24,6 +24,7 @@ public:
 		spots.push_back(Spot{ 5,"Car" });
 	}
 
+
 	bool SpotsAvailability(string type) {
 		
 		for (int i = 0; i < spots.size(); i++) {
@@ -183,7 +184,7 @@ public:
 				return;
 			}
 		}
-		cout << "Not Found\n";
+		cout << "Not Found In The Parking\n";
 
 	}
 
@@ -196,6 +197,7 @@ public:
 			delete waitingCars.front();
 			waitingCars.pop();
 		}
+
 
 		while (!waitingMotos.empty()) {
 			delete waitingMotos.front();
